@@ -33,7 +33,7 @@
         <div id="progress" class="progress">Question 1 of 10</div>
 
         <div id="question-container" class="GBQues">
-            <img id="scenario-img" src="../Games/1.png" alt="Scenario Image">
+            <img id="scenario-img" src="../Social-Buddy/1.png" alt="Scenario Image">
             <p id="scenario-text">You see a friend drop their pencil. You pick it up and give it back.</p>
         </div>
 
@@ -44,11 +44,86 @@
 
 
     </div>
-    </body>
 
 <!-- JS -->
  
     <script>
+        const questions = [
+            {text: "You see a friend drop their pencil. You pick it up and give it back.", answer: "good", image: "../Social-Buddy/1.png"},
+            {text: "You see someone being bullied and you ignore it.", answer: "bad", image: "../Social-Buddy/2.png"},
+            {text: "You help your younger sibling with their homework.", answer: "good", image: "../Social-Buddy/3.png"},
+            {text: "You take your friend's toy without asking.", answer: "bad", image: "../Social-Buddy/4.png"},
+            {text: "You share your snacks with classmates.", answer: "good", image: "../Social-Buddy/5.png"},
+            {text: "You lie to your teacher about homework.", answer: "bad", image: "../Social-Buddy/6.png"},
+            {text: "You hold the door open for someone.", answer: "good", image: "../Social-Buddy/7.png"},
+            {text: "You shout at someone for no reason.", answer: "bad", image: "../Social-Buddy/8.png"}
+        ];
+
+
+        let currentQuestion = 0;
+        const scenarioImg = document.getElementById("scenario-img");
+        const scenarioText = document.getElementById("scenario-text");
+        const progress = document.getElementById("progress");
+        const goodBtn = document.querySelector(".choice-btn.good");
+        const badBtn = document.querySelector(".choice-btn.bad");
+        const buttons = [goodBtn, badBtn];
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            scenarioText.textContent = q.text;
+            progress.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+
+            // Set the image
+            if(q.image){
+                scenarioImg.src = q.image;
+                scenarioImg.style.display = "block"; // in case you hide it for some questions
+            } else {
+                scenarioImg.style.display = "none"; // hide if no image
+            }
+
+            // Reset buttons
+            buttons.forEach(btn => {
+                btn.classList.remove('correct', 'wrong');
+                btn.disabled = false;
+            });
+        }
+
+
+        function handleAnswer(btn, choice) {
+            const correct = questions[currentQuestion].answer;
+
+            if(choice === correct){
+                btn.classList.add('correct');
+            } else {
+                btn.classList.add('wrong');
+                // highlight correct button
+                const correctBtn = correct === "good" ? goodBtn : badBtn;
+                correctBtn.classList.add('correct');
+            }
+
+            // Disable buttons
+            buttons.forEach(b => b.disabled = true);
+
+            setTimeout(() => {
+                currentQuestion++;
+                if(currentQuestion < questions.length){
+                    loadQuestion();
+                } else {
+                    scenarioText.textContent = "🎉 Game Over! You completed all questions.";
+                    progress.textContent = "";
+                    buttons.forEach(b => b.style.display = "none");
+                }
+            }, 500);
+        }
+
+        // Attach click events
+        goodBtn.addEventListener("click", () => handleAnswer(goodBtn, "good"));
+        badBtn.addEventListener("click", () => handleAnswer(badBtn, "bad"));
+
+        // Load first question
+        loadQuestion();
+
 
     </script>
+</body>
 </html>

@@ -80,25 +80,35 @@
             }
 
             function checkAnswer(button, isCorrect) {
-                if(isCorrect){
+                if (isCorrect) {
                     button.classList.add('correct');
                 } else {
                     button.classList.add('wrong');
+                    // highlight the correct answer
+                    Array.from(MAnsDiv.children).forEach(b => {
+                        const q = questions[currentQuestion];
+                        const option = q.options.find(opt => opt.Text === b.textContent);
+                        if (option && option.correct) {
+                            b.classList.add('correct');
+                        }
+                    });
                 }
-                
-                // Short delay before next question
+
+                Array.from(MAnsDiv.children).forEach(b => b.disabled = true);
+
+
                 setTimeout(() => {
-                    button.classList.remove('correct', 'wrong');
                     currentQuestion++;
-                    if(currentQuestion < questions.length){
+                    if (currentQuestion < questions.length) {
                         loadQuestion();
                     } else {
                         MQues.querySelector('p').textContent = "🎉 Great job! You completed the Manner Game!";
                         MAnsDiv.innerHTML = '';
                         QuesProgress.textContent = '';
                     }
-                }, 500);
+                }, 800);
             }
+
 
         loadQuestion();
         </script>

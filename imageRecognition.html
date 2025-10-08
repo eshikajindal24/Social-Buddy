@@ -30,9 +30,103 @@
     
 <!-- MAIN LOGIC -->
 
-    <div>
-        
+    <div class="imageRec-game">
+    <h1 id="imgrecheading">🖼️ Image Recognition Game 🖼️</h1>
+    <p class="imgrecinstruction">👉 You have to tell what is shown in the image!</p>
+    <div class="QuesProgress">Question 1 of 10</div>
+
+    <div class="MQues">
+        <img id="rec-img" src="" alt="Image to recognize">
     </div>
 
+
+    <div class="MAns"></div>
+    </div>
+
+    <script>
+        
+        const questions = [
+            {
+                image: "../Social-Buddy/apple.png",
+                options: ["Apple", "Banana", "Orange"],
+                answer: "Apple"
+            },
+            {
+                image: "../Social-Buddy/cat.png",
+                options: ["Dog", "Cat", "Rabbit"],
+                answer: "Cat"
+            },
+            {
+                image: "../Social-Buddy/car.png",
+                options: ["Bike", "Car", "Bus"],
+                answer: "Car"
+            },
+            {
+                image: "../Social-Buddy/dog.png",
+                options: ["Cat", "Dog", "Horse"],
+                answer: "Dog"
+            },
+            {
+                image: "../Social-Buddy/ball.png",
+                options: ["Ball", "Cube", "Cone"],
+                answer: "Ball"
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        const recImg = document.getElementById("rec-img");
+        const questionText = document.getElementById("question-text");
+        const MAnsDiv = document.querySelector(".MAns");
+        const progress = document.querySelector(".QuesProgress");
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+
+            recImg.src = q.image;
+
+            progress.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+
+            MAnsDiv.innerHTML = "";
+
+            q.options.forEach(option => {
+                const btn = document.createElement("button");
+                btn.textContent = option;
+                btn.classList.add("MAnsBtn");
+                btn.addEventListener("click", () => checkAnswer(btn, option, q.answer));
+                MAnsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(button, choice, correct) {
+            if(choice === correct) {
+                button.classList.add("correct");
+            } else {
+                button.classList.add("wrong");
+
+                Array.from(MAnsDiv.children).forEach(b => {
+                    if(b.textContent === correct) b.classList.add("correct");
+                });
+            }
+
+            Array.from(MAnsDiv.children).forEach(b => b.disabled = true);
+
+            setTimeout(() => {
+                currentQuestion++;
+                if(currentQuestion < questions.length) {
+                    loadQuestion();
+                } else {
+                    document.querySelector(".imgrecinstruction").textContent = "🎉 Congratulations! You completed the Image Recognition Game!";
+                    MAnsDiv.innerHTML = "";
+                    progress.textContent = "";
+                }
+            }, 800);
+        }
+
+
+
+        loadQuestion();
+
+    </script>
     </body>
 </html>
