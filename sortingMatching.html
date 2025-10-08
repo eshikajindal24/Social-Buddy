@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+        <title> Sorting and matching game </title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+<!--- NAV BAR -->
+        <nav>
+        <div class="navbar">
+            <div class="nav">
+                <i class="fa-solid fa-house"></i>
+                <p>Home</p>
+            </div>
+            <div class="nav">
+                <i class="fa-solid fa-book"></i>
+                <p>Learn</p>
+            </div>
+            <div class="nav">
+                <i class="fa-solid fa-puzzle-piece"></i>
+                <p>Play</p>
+            </div>
+        </div>
+     </nav>
+    
+<!-- MAIN GAME LOGIC -->
+
+<div class="sorting_game">
+    <h1 class="gameheading">  Sorting & Matching Game </h1>
+    <p class="instruction">👉 Drag the items into the correct bucket!</p>
+
+
+    <!-- ITEMS TO BE SORTED -->
+    <div class="sortAndMatchitems">
+        <div class="item" draggable="true" data-category="fruit"> Apple </div>
+        <div class="item" draggable="true" data-category="fruit"> Banana </div>
+        <div class="item" draggable="true" data-category="fruit"> Mango </div>
+        <div class="item" draggable="true" data-category="animal"> Mouse </div>
+        <div class="item" draggable="true" data-category="animal"> Dog </div>
+        <div class="item" draggable="true" data-category="animal"> Cat </div>
+        <div class="item" draggable="true" data-category="fruit"> Kiwi </div>
+        <div class="item" draggable="true" data-category="animal"> Bull </div>
+        <div class="item" draggable="true" data-category="animal"> Cow </div>
+        <div class="item" draggable="true" data-category="fruit"> Orange </div>
+    </div>
+
+    <!-- DROP -->
+    <div class="sortAndMatchbuckets">
+        <div class="bucket" data-category="fruit"> Fruits</div>
+        <div class="bucket" data-category="animal"> Animals</div>
+    </div>
+
+    </div>
+
+    <!-- JS-->
+    <script>
+       const items = document.querySelectorAll('.item');
+const buckets = document.querySelectorAll('.bucket');
+
+let correctCount = 0;
+const totalItems = items.length;
+
+// DRAG START
+items.forEach(item => {
+  item.addEventListener('dragstart', e => {
+    e.dataTransfer.setData('category', item.dataset.category);
+    e.dataTransfer.setData('text', item.textContent);
+    item.style.opacity = '0.5';
+  });
+
+  item.addEventListener('dragend', () => {
+    item.style.opacity = '1';
+  });
+});
+
+// BUCKET EVENTS
+buckets.forEach(bucket => {
+  bucket.addEventListener('dragover', e => {
+    e.preventDefault();
+    bucket.classList.add('drag-over');
+  });
+
+  bucket.addEventListener('dragleave', () => {
+    bucket.classList.remove('drag-over');
+  });
+
+  bucket.addEventListener('drop', e => {
+    e.preventDefault();
+    bucket.classList.remove('drag-over');
+
+    const category = e.dataTransfer.getData('category');
+    const text = e.dataTransfer.getData('text');
+
+    if (category === bucket.dataset.category) {
+      // Correct drop
+      bucket.classList.add('correct');
+      setTimeout(() => bucket.classList.remove('correct'), 300);
+
+      const newEl = document.createElement('p');
+      newEl.textContent = text;
+      newEl.style.fontSize = '22px';
+      newEl.style.margin = '8px';
+      bucket.appendChild(newEl);
+
+      correctCount++;
+      // Hide original item
+      const draggedItem = [...items].find(i => i.textContent.trim() === text.trim());
+      if (draggedItem) draggedItem.style.display = 'none';
+
+      if (correctCount === totalItems) {
+        setTimeout(() => {
+          alert('🎉 All items sorted correctly! Well done!');
+        }, 300);
+      }
+    } else {
+      // Wrong drop
+      bucket.classList.add('wrong');
+      setTimeout(() => bucket.classList.remove('wrong'), 300);
+    }
+  });
+});
+ 
+    </script>
+    </body>
+</html>

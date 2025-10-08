@@ -1,0 +1,406 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+*{
+    font-family: Urbanist;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* NAV BAR */
+.navbar{
+    display: flex;
+    justify-content: flex-start;
+    z-index: 1000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: black;
+    color: antiquewhite;
+    padding: 1rem;
+}
+.nav {
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    transition: color 0.2s ease;
+}
+.nav:hover {
+    color: #f1c40f;
+    cursor: pointer;
+}
+
+
+/* MAIN DASHBOARD */
+a{
+    text-decoration: none;
+    color: black;
+}
+.main{
+    margin-top: 100px;
+}
+#mannerPara{
+    font-size: 15px;
+}
+.heading{
+    font-size: 50px;
+    font-family: 'Fredoka', sans-serif;  
+    text-align: center;
+    margin-top: 80px;
+    margin-bottom: 30px;
+    color: #ff6f61;  
+    text-shadow: 2px 2px 0px #fff, 2px 2px 4px rgba(0,0,0,0.2);
+}
+.games{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 3rem;
+    
+}
+.gameCards{
+    flex-direction: column;   
+    gap: 10px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: antiquewhite;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 500px;
+    height: 25vh;
+    font-size: 35px;
+    font-weight: 600;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+.desc{
+    font-size: 18px;
+    color: #555;
+    text-align: center;
+    line-height: 1.4;
+}
+.gameCards:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+    background-color: #ffe4b5;
+}
+.gameCards a{
+    text-decoration: none;
+    color: black;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.gameCards:nth-child(odd) {
+    border: 2px solid #f8c471;
+}
+.gameCards:nth-child(even) {
+    border: 2px solid #f5b7b1;
+}
+
+
+/* MANNER GAME */
+/* Container */
+.manner-game {
+    text-align: center;
+    margin-top: 100px;
+    padding: 0 20px;
+}
+
+/* Heading */
+#mannerheading {
+    font-size: 50px;
+    font-family: 'Fredoka', sans-serif;  
+    text-align: center;
+    margin-top: 80px;
+    margin-bottom: 30px;
+    color: #3e4612;  
+    text-shadow: 2px 2px 0px #fff, 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Progress */
+.QuesProgress {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #3e4612;
+}
+
+/* Question image and text */
+.MQues img {
+    max-width: 250px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.MQues p {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Answer buttons */
+.MAns button {
+    margin: 10px;
+    padding: 12px 25px;
+    font-size: 20px;
+    border-radius: 12px;
+    border: 2px solid #3e4612;
+    cursor: pointer;
+    background-color: #fff8dc;
+    transition: all 0.2s ease;
+}
+
+.MAns button:hover {
+    background-color: #ffe4b5;
+}
+
+.MAns button.correct {
+    background-color: #b9f6ca !important; 
+    transform: scale(1.1);
+}
+
+.MAns button.wrong {
+    background-color: #ff8a80 !important; 
+    transform: scale(1.1);
+}
+
+.MAns button {
+    transition: all 0.2s ease;
+}
+
+.MQues p.end-message {
+    font-size: 26px;
+    font-weight: 600;
+    color: #ff6f61;
+}
+
+/* GOOD OR BAD CHOICE GAME */
+
+.good-bad-game {
+    text-align: center;
+    margin-top: 80px;
+    font-family: 'Fredoka', sans-serif;
+}
+
+/* Game heading */
+#goodbadheading {
+    font-size: 50px;
+    color: #2e4600;
+    text-shadow: 2px 2px 0px #fff, 2px 2px 4px rgba(0,0,0,0.2);
+    margin-bottom: 20px;
+}
+
+/* Instruction text */
+.instruction {
+    font-size: 22px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 25px;
+    background: #fff3cd;
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Scenario area (image + text) */
+#scenario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+#scenario-img {
+    border-radius: 16px;
+    border: 4px solid #dcedc8;
+    width: 300px;
+    height: auto;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+}
+
+#scenario-text {
+    font-size: 26px;
+    font-weight: 600;
+    color: #3e4612;
+    margin-bottom: 30px;
+}
+
+/* Choice buttons */
+.choice-btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    margin-top: 30px; 
+}
+
+.choice-btn {
+    background-color: #fff8e1;
+    border: 3px solid #ffb300;
+    border-radius: 14px;
+    padding: 18px 40px;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    transition: transform 0.2s, background-color 0.3s, color 0.3s;
+    width: 400px;        
+    text-align: center;
+}
+
+.choice-btn:hover {
+    transform: scale(1.1);
+    background-color: #ffe082;
+}
+
+/* Correct & Wrong feedback colors */
+.correct {
+    background-color: #c8e6c9 !important;
+    border-color: #2e7d32 !important;
+    color: #2e7d32 !important;
+}
+
+.wrong {
+    background-color: #ffcdd2 !important;
+    border-color: #c62828 !important;
+    color: #c62828 !important;
+}
+
+/* Next button */
+.next-btn {
+    margin-top: 40px;
+    background-color: #81c784;
+    border: none;
+    color: white;
+    padding: 14px 30px;
+    font-size: 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.next-btn:hover {
+    background-color: #66bb6a;
+    transform: scale(1.05);
+}
+
+/* Progress tracker */
+.progress {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #3e4612;
+}
+
+
+/* SORTING AND MATCHING GAME */
+.sorting_game{
+    text-align: center;
+}
+.gameheading{
+    font-size: 50px;
+    font-family: 'Fredoka', sans-serif;  
+    text-align: center;
+    margin-top: 80px;
+    margin-bottom: 30px;
+    color: #3e4612;  
+    text-shadow: 2px 2px 0px #fff, 2px 2px 4px rgba(0,0,0,0.2);
+}
+.instruction{
+    font-size: 22px;
+    font-weight: 500;
+    color: black;
+    margin-bottom: 25px;
+    background: #fff3cd;
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.sortAndMatchitems{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+.item{
+    background-color: #fff8e1;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-size: 25px;
+    cursor: grab;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+}
+.item:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+.sortAndMatchbuckets{
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+}
+.bucket {
+    background-color: #e0f7fa;
+    width: 400px;
+    height: 300px;
+    border-radius: 16px;
+    border: 3px dashed #00796b;
+    font-size: 40px;
+    padding-top: 15px;
+    box-shadow: 0 8px 14px rgba(0,0,0,0.15);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.bucket.drag-over {
+    background-color: #b2ebf2;
+    transform: scale(1.05);
+}
+.bucket.correct {
+    background-color: #b9f6ca !important;
+    animation: flash 0.3s;
+}
+
+.bucket.wrong {
+    background-color: #ff8a80 !important; 
+    animation: flash 0.3s;
+}
+
+@keyframes flash {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/*  IMAGE RECOGNISATION */ 
+
+
+/*  MASCOT */
+.mascot {
+    position: fixed;
+    bottom: 20px;
+    right: 25px;
+    font-size: 100px;
+    animation: floaty 3s ease-in-out infinite;
+    transition: transform 0.2s ease;
+    user-select: none;
+}
+
+/* Floating animation */
+@keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}

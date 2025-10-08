@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width,initial-scale=1.0"/>  
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="style.css">
+        <title> Manner Game </title>
+    </head>
+    <body>
+
+<!--- NAV BAR -->
+
+        <nav>
+        <div class="navbar">
+            <div class="nav">
+                <i class="fa-solid fa-house"></i>
+                <p>Home</p>
+            </div>
+            <div class="nav">
+                <i class="fa-solid fa-book"></i>
+                <p>Learn</p>
+            </div>
+            <div class="nav">
+                <i class="fa-solid fa-puzzle-piece"></i>
+                <p>Play</p>
+            </div>
+
+        </div>
+        </nav>
+
+<!-- MANNER GAME MAIN LOGIC -->
+
+        <div class="manner-game">
+            <h1 id="mannerheading"> Hey buddy, Let's play Manner Game </h1>
+            <div class="QuesProgress">Question 1 of 20</div>
+            <div class="MQues">
+                <p>You want to play with a toy your friend has. What should you say?</p>
+            </div>
+
+            <div class="MAns"></div>
+        </div>
+
+        <script>
+           const questions = [
+                {Text:"You want to play with a toy your friend has. What should you say?", Image:"", options:[{Text:"Can I play with you?",correct:true},{Text:"Take the toy without asking",correct:false},{Text:"Shout 'Give this toy to me!'",correct:false}]},
+                {Text:"Someone gives you a gift. What should you say?", Image:"", options:[{Text:"Throw it away",correct:false},{Text:"Say 'Thank you'",correct:true},{Text:"Ignore it",correct:false}]},
+                {Text:"Your friend falls down. What should you do?", Image:"", options:[{Text:"Laugh",correct:false},{Text:"Help them",correct:true},{Text:"Ignore",correct:false}]},
+                {Text:"You get food from someone. What should you say?", Image:"", options:[{Text:"Eat without a word",correct:false},{Text:"Throw it away",correct:false},{Text:"Say “Thank you”",correct:true}]},
+                {Text:"Teacher gives you a star sticker. What should you say?", Image:"", options:[{Text:"Thank You",correct:true},{Text:"Nothing",correct:false},{Text:"Throw it",correct:false}]},
+                {Text:"When you visit someone’s home, what should you say?", Image:"", options:[{Text:"Shout",correct:false},{Text:"Say nothing",correct:false},{Text:"Hello",correct:true}]},
+                {Text:"You want to ask a question. What should you do?", Image:"", options:[{Text:"Raise hand and ask politely",correct:true},{Text:"Disturb class",correct:false},{Text:"Shout",correct:false}]},
+                {Text:"You are standing in a line. What should you do?", Image:"", options:[{Text:"Push others",correct:false},{Text:"Wait patiently",correct:true},{Text:"Run away",correct:false}]}
+            ];
+
+            let currentQuestion = 0;
+            const MAnsDiv = document.querySelector('.MAns');
+            const QuesProgress = document.querySelector('.QuesProgress');
+            const MQues = document.querySelector('.MQues');
+
+            function loadQuestion() {
+                const q = questions[currentQuestion];
+                
+                // Update question text
+                MQues.querySelector('p').textContent = q.Text;
+                
+                // Update progress
+                QuesProgress.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+                
+                // Clear previous answers
+                MAnsDiv.innerHTML = '';
+                
+                // Add buttons for options
+                q.options.forEach(option => {
+                    const btn = document.createElement('button');
+                    btn.textContent = option.Text;
+                    btn.addEventListener('click', () => checkAnswer(btn, option.correct));
+                    MAnsDiv.appendChild(btn);
+                });
+            }
+
+            function checkAnswer(button, isCorrect) {
+                if(isCorrect){
+                    button.classList.add('correct');
+                } else {
+                    button.classList.add('wrong');
+                }
+                
+                // Short delay before next question
+                setTimeout(() => {
+                    button.classList.remove('correct', 'wrong');
+                    currentQuestion++;
+                    if(currentQuestion < questions.length){
+                        loadQuestion();
+                    } else {
+                        MQues.querySelector('p').textContent = "🎉 Great job! You completed the Manner Game!";
+                        MAnsDiv.innerHTML = '';
+                        QuesProgress.textContent = '';
+                    }
+                }, 500);
+            }
+
+        loadQuestion();
+        </script>
+    </body>
+</html>
